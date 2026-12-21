@@ -17,7 +17,7 @@ This skill is version-aware. **Never assume that the version stated in this file
 
 - Spring Boot does not publish a formal product designation called **LTS (Long-Term Support)**. Do not describe a Spring Boot release as an official LTS release unless Spring explicitly introduces that designation in its current policy.
 - Interpret a request for the "latest LTS" as: identify the latest supported stable release and explain the official support policy and any commercial support options.
-- Documentation snapshot checked on 2026-12-21 lists Spring Boot 4.2.0 as the latest stable line, with 4.2.1-SNAPSHOT still in development. This is a dated snapshot, **not a hard-coded future target**. Re-check the official release feed before selecting a target.
+- Documentation snapshot checked on 2026-12-21 identifies Spring Boot 4.2.1 as the latest stable GA release (released 2026-12-18). The official documentation landing page may lag behind release announcements. This is a dated snapshot, **not a hard-coded future target**. Re-check the official release feed and support policy before selecting a target.
 - Spring Boot's published support policy states that major versions are supported for at least three years (while using a supported minor version) and minor versions for at least twelve months. Confirm the live policy and exact release support status before making a recommendation.
 - For applications on Spring Boot 3.x earlier than 3.5, first plan a stabilization upgrade to the latest compatible 3.5.x patch. Spring's Boot 4.0 release notes recommend moving earlier 3.x applications to 3.5 before crossing the major-version boundary.
 - Prefer the latest supported patch of the chosen minor line, not an old .0 release.
@@ -386,3 +386,8 @@ Then perform Phase 0 and Phase 1. Do not start by editing the version number.
 ## Release history and execution protocol
 
 Before migrating, read `references/releases/README.md`, the patch-history digest for every intervening release line, and `references/releases/MIGRATION-EXECUTION-PROTOCOL.md`. The release index covers all GA patch releases from 3.5.0 through 4.2.1 as checked on 2026-12-21. Use official upstream release links for exact issue-level records; do not treat the digest as a verbatim replacement for upstream notes. Verify the latest supported stable release at migration time. Spring Boot has no official LTS designation.
+
+
+## Compatibility-driven execution
+
+Before proposing or applying changes, consult `references/compatibility-matrix.md`, `references/compatibility-matrix.json`, `references/COMPATIBILITY-DRIVEN-EXECUTION.md`, and `references/detection-rules.json`. Use the detectors to find candidate integration points, then verify findings against effective Maven/Gradle models and runtime/deployment configuration. Record evidence and classify each finding as confirmed, probable, not found, or unknown. Do not declare a target ready until all mandatory compatibility gates pass.
