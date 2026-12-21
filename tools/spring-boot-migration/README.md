@@ -44,3 +44,12 @@ After scanning, follow references/COMPATIBILITY-DRIVEN-EXECUTION.md and
 references/releases/MIGRATION-EXECUTION-PROTOCOL.md. Resolve effective versions
 with the repository's actual build tools and confirm findings against official
 release documentation.
+
+
+## Effective dependency resolver
+
+The [effective dependency resolver](RESOLVER.md) executes the project's Maven or Gradle wrapper (or installed build tool) to collect effective dependency evidence. Execution is opt-in because build scripts and plugins run code:
+
+    python tools/spring-boot-migration/resolve_dependencies.py --repo . --output-dir /tmp/boot-deps --execute
+
+Use --build-tool maven or --build-tool gradle when both build systems are present. Review its output and limitations before using it in a migration decision.
