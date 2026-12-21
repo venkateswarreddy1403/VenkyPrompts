@@ -53,7 +53,7 @@ See [all GA patch releases from 3.5.0 to 4.2.1](releases/README.md) and the [AI 
 ## Repository analyzer
 
 The optional read-only static analyzer is documented in
-[tools/spring-boot-migration/README.md](../../../../tools/spring-boot-migration/README.md).
+[tools/spring-boot-migration/README.md](../../../tools/spring-boot-migration/README.md).
 It applies `detection-rules.json` to source/build/config files and emits
 candidate findings with file/line evidence. It is a triage aid only: it does
 not resolve effective dependency graphs or replace the compatibility audit.
