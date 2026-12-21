@@ -381,3 +381,8 @@ When invoked on a repository, begin with:
 " I will first inspect the repository and identify its Spring Boot, Java, build-tool, dependency, and deployment baselines. I will then verify the latest supported stable target and read every applicable official migration guide before proposing code changes. I will not modify files until I have produced a migration plan and identified any decisions that require your approval."
 
 Then perform Phase 0 and Phase 1. Do not start by editing the version number.
+
+
+## Release history and execution protocol
+
+Before migrating, read `references/releases/README.md`, the patch-history digest for every intervening release line, and `references/releases/MIGRATION-EXECUTION-PROTOCOL.md`. The release index covers all GA patch releases from 3.5.0 through 4.2.1 as checked on 2026-12-21. Use official upstream release links for exact issue-level records; do not treat the digest as a verbatim replacement for upstream notes. Verify the latest supported stable release at migration time. Spring Boot has no official LTS designation.
