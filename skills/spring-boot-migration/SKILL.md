@@ -17,7 +17,7 @@ This skill is version-aware. **Never assume that the version stated in this file
 
 - Spring Boot does not publish a formal product designation called **LTS (Long-Term Support)**. Do not describe a Spring Boot release as an official LTS release unless Spring explicitly introduces that designation in its current policy.
 - Interpret a request for the "latest LTS" as: identify the latest supported stable release and explain the official support policy and any commercial support options.
-- As checked on 2026-12-21, Spring Boot 4.2.1 is the latest published patch found for the 4.2 line. This is a dated snapshot, **not a hard-coded future target**. Re-check the official release feed before selecting a target.
+- Documentation snapshot checked on 2026-12-21 lists Spring Boot 4.2.0 as the latest stable line, with 4.2.1-SNAPSHOT still in development. This is a dated snapshot, **not a hard-coded future target**. Re-check the official release feed before selecting a target.
 - Spring Boot's published support policy states that major versions are supported for at least three years (while using a supported minor version) and minor versions for at least twelve months. Confirm the live policy and exact release support status before making a recommendation.
 - For applications on Spring Boot 3.x earlier than 3.5, first plan a stabilization upgrade to the latest compatible 3.5.x patch. Spring's Boot 4.0 release notes recommend moving earlier 3.x applications to 3.5 before crossing the major-version boundary.
 - Prefer the latest supported patch of the chosen minor line, not an old .0 release.
@@ -31,6 +31,7 @@ Use sources in this order. Prefer exact version-specific documentation over gene
 2. Spring Boot supported versions and support policy: https://github.com/spring-projects/spring-boot/wiki/Supported-Versions
 3. Spring Boot official release feed: https://github.com/spring-projects/spring-boot/releases
 4. Spring Boot release notes and migration guides: https://github.com/spring-projects/spring-boot/wiki
+   - Local focused references: [references/README.md](references/README.md), [3.5 → 4.0](references/3.5-to-4.0.md), [4.0 → 4.1](references/4.0-to-4.1.md), [4.1 → 4.2](references/4.1-to-4.2.md)
    - Spring Boot 4.0 migration guide: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
    - Spring Boot 4.0 release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes
    - Spring Boot 4.1 release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
@@ -128,7 +129,7 @@ Use the release-specific guides to choose the actual hops:
 - Upgrade to the latest supported 4.0.x patch, resolving the 3.5-to-4.0 migration guide.
 - Upgrade through the relevant supported 4.1.x patch, applying 4.1 release notes and migration instructions.
 - Upgrade through the relevant supported 4.2.x patch, applying 4.2 release notes and migration instructions.
-- Continue to any newer stable supported release only after reading its own release notes and migration guide.
+- Continue to any newer stable supported release only after reading its own release notes and migration guide. The repository's focused hop checklists are in `references/README.md`; treat them as navigation aids and re-verify official documentation.
 
 This is a planning sequence, not a rule to install every intermediate patch. Use a separately buildable and testable checkpoint at each meaningful minor/major boundary. If the source is already on a later 3.x patch, do not unnecessarily downgrade.
 
