@@ -21,7 +21,7 @@ def is_ignored(path: Path, root: Path, extra: set[str]) -> bool:
 
 def matches_inspect(rel: str, patterns: list[str]) -> bool:
     for pat in patterns:
-        if fnmatch.fnmatch(rel, pat):
+        if fnmatch.fnmatch(rel, pat) or ("/" + pat) in ("/" + rel):
             return True
         if pat.startswith("**/") and fnmatch.fnmatch(rel, pat[3:]):
             return True
