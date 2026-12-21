@@ -42,7 +42,7 @@ class AnalyzerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "pom.xml").write_text("<parent>spring-boot-starter-parent</parent>", encoding="utf-8")
-            self.assertIn("does not prove migration readiness", markdown_report(analyze(root, RULES)))
+            self.assertIn("not confirmed defects or proof of usage", markdown_report(analyze(root, RULES)))
 
     def test_empty_scan_is_not_a_readiness_claim(self):
         with tempfile.TemporaryDirectory() as tmp:
