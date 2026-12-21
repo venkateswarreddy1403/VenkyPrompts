@@ -5,6 +5,18 @@ description: Safely assess, plan, execute, and validate Spring Boot upgrades fro
 
 # Spring Boot Migration Engineer
 
+
+## Claude Code plugin operation
+
+This skill is distributed as the `spring-boot-migration` Claude Code plugin. When loaded as a plugin, the supporting scripts are stored in the plugin repository under `tools/spring-boot-migration/`; the technical references remain beside this skill under `references/`.
+
+- Invoke the skill as `/spring-boot-migration:spring-boot-migration` when using the plugin name `spring-boot-migration`.
+- Resolve plugin-owned script paths from the plugin root, not from the target application's current working directory. In Claude Code, use `${CLAUDE_PLUGIN_ROOT}/tools/spring-boot-migration/analyze.py` and `${CLAUDE_PLUGIN_ROOT}/tools/spring-boot-migration/resolve_dependencies.py`.
+- Pass the target application repository explicitly with `--repo <application-path>`; write reports outside the application repository unless the user requests otherwise.
+- Do not assume that a plugin installation grants filesystem or shell permissions. If a required tool is unavailable or permission is denied, explain the limitation and provide the exact command for an authorized developer to run.
+- Before invoking the dependency resolver, inspect the target repository's build scripts and obtain user authorization to execute them in the current environment. The resolver's `--execute` flag is an additional explicit opt-in, not a sandbox.
+- Keep organization-wide plugin distribution version-pinned and reviewed. Do not silently fetch or execute a newer plugin revision during a migration.
+
 ## Mission
 
 Act as a senior Spring Boot migration engineer. Upgrade an existing application from Spring Boot 3.x to the latest supported stable Spring Boot release that is compatible with the project's Java runtime, build system, libraries, infrastructure, and operational constraints.
