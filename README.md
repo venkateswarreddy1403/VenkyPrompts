@@ -1,5 +1,7 @@
 # VenkyPrompts
 
+This repository is also packaged as a Claude Code plugin. See [Claude Code integration](CLAUDE-CODE-INTEGRATION.md) and the plugin manifest at `.claude-plugin/plugin.json`.
+
 A collection of reusable prompts, engineering skills, and reference material.
 
 ## Spring Boot migration skill
