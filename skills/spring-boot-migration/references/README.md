@@ -1,39 +1,45 @@
-# Spring Boot Migration References
+# Spring Boot Migration Handbook
 
-These notes are a navigation and risk checklist for the master skill. They are **not a replacement** for the official Spring documentation. Always re-open the official source links and verify the latest maintenance patch, support status, and configuration changelog before a real migration.
+This folder is designed to be useful **without an internet connection**. The migration notes below explain the engineering work in practical terms: what to inspect, why a change matters, how to update a typical service, and how to prove that behavior has been preserved.
 
-## Migration path references
+The notes are original technical explanations and checklists, not a reproduction of Spring's documentation. Release-specific details can change between patch releases. Before a real migration, confirm the exact target version's requirements and release notes when access is available. If external links are blocked, use the procedures, code patterns, commands, and validation checklists in these files; defer any release-specific uncertainty rather than guessing.
 
-| Migration hop | Local reference | Official source |
-|---|---|---|
-| Spring Boot 3.5.x → 4.0.x | [3.5-to-4.0.md](3.5-to-4.0.md) | [Spring Boot 4.0 Migration Guide](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide) |
-| Spring Boot 4.0.x → 4.1.x | [4.0-to-4.1.md](4.0-to-4.1.md) | [Spring Boot 4.1 Release Notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes) |
-| Spring Boot 4.1.x → 4.2.x | [4.1-to-4.2.md](4.1-to-4.2.md) | [Spring Boot 4.2 Release Notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes) |
+## Read in this order
 
-## Current documentation snapshot
+1. [Common migration playbook](common-migration-playbook.md) — Java/build tools, dependency management, Spring ecosystem, REST/BFF integrations, databases, messaging, tests, CI/CD, containers, observability, security, rollback.
+2. [Spring Boot 3.5.x to 4.0.x](3.5-to-4.0.md) — major-version migration, Framework 7 / Jakarta EE 11 transition, modularization and compatibility checks.
+3. [Spring Boot 4.0.x to 4.1.x](4.0-to-4.1.md) — minor-version upgrade workflow and integration checks.
+4. [Spring Boot 4.1.x to 4.2.x](4.1-to-4.2.md) — minor-version upgrade workflow, client migration considerations and regression checks.
 
-Checked: **2026-12-21**
+## How to use this handbook
 
-The official Spring documentation currently lists these stable lines: 4.2.0, 4.1.3, 4.0.10, 3.5.16, 3.4.13, and 3.3.13. The 4.2.1 line appears as a snapshot, not a stable release, in the documentation snapshot checked. Do not treat these values as evergreen; re-check before every migration.
+- Start from the latest patch of your current major/minor line.
+- Make the existing application build and test successfully before changing versions.
+- Change one migration hop at a time. Do not jump several major versions in one unreviewed edit.
+- Use the Spring Boot dependency management/BOM. Do not independently upgrade every Spring library to its newest version.
+- Search the whole repository, not only src/main/java: build files, tests, YAML/properties, Dockerfiles, Helm charts, CI pipelines, scripts and deployment manifests all matter.
+- Keep a written record of every incompatible API, property, dependency, behavior change and decision.
+- Run tests and package the application after each logical group of changes.
+- Never remove a security control, validation rule, test or production safeguard just to make the build green.
 
-- [Spring Boot documentation / stable versions](https://docs.spring.io/spring-boot/reference/)
-- [System requirements](https://docs.spring.io/spring-boot/system-requirements.html)
-- [Supported versions and support policy](https://github.com/spring-projects/spring-boot/wiki/Supported-Versions)
-- [Upgrading guide](https://docs.spring.io/spring-boot/upgrading.html)
-- [Spring Boot release feed](https://github.com/spring-projects/spring-boot/releases)
+## Release snapshot recorded by the author
 
-## How to use these notes
+A documentation snapshot checked on **2026-12-21** listed Spring Boot 4.2.0 as stable and 4.2.1 as a snapshot. This is historical context only. It is not a permanent target recommendation and must not be used as a substitute for checking the version required by a real project.
 
-1. Determine the application's exact current Boot version and all intermediate releases.
-2. Follow the official migration guide for each hop, plus release notes for every skipped release.
-3. Treat each bullet as a prompt to inspect the actual application; a change only applies if the affected feature/property/library is used.
-4. Inspect the official configuration changelog and dependency management for the exact target patch.
-5. Record source URL, affected source/config file, required change, test evidence, and unresolved risks in the migration report.
-6. Do not apply a suggested code/config change automatically where it could alter API, security, data, messaging, or deployment behavior.
+Spring Boot does not formally label a release "LTS" in the conventional product sense. When someone asks for the latest LTS, clarify that you are selecting the latest supported stable release and explain the applicable support policy.
 
-## Accuracy and scope
+## Offline-first rule
 
-- These references summarize selected high-impact changes, not every change in a release.
-- Patch releases can contain important fixes and security changes; review the complete release notes between the source and target.
-- Spring Boot does not formally label a release as "LTS". Use the official supported-versions policy and the organization's support requirements.
-- Do not infer a target patch from this checked-in snapshot. Select a supported stable patch at migration time.
+The files intentionally contain the working explanation rather than depending on a link. Optional URLs may be kept in a separate source list for later verification, but a blocked URL must never make the migration procedure unusable.
+
+## Suggested migration record
+
+For each service, record:
+- Current and target Spring Boot versions.
+- Java runtime and build tool versions.
+- Spring Cloud release train, if used.
+- Database, driver, ORM, cache and messaging versions.
+- All third-party starters and their compatibility status.
+- Changed classes, imports, properties and dependencies.
+- Build/test/package results and unresolved risks.
+- Deployment, monitoring and rollback plan.
