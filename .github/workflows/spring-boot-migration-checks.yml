@@ -3,13 +3,11 @@ name: Spring Boot migration analyzer checks
 on:
   push:
     paths:
-      - "tools/spring-boot-migration/**"
-      - "references/detection-rules.json"
+      - "skills/spring-boot-migration/**"
       - ".github/workflows/spring-boot-migration-checks.yml"
   pull_request:
     paths:
-      - "tools/spring-boot-migration/**"
-      - "references/detection-rules.json"
+      - "skills/spring-boot-migration/**"
       - ".github/workflows/spring-boot-migration-checks.yml"
   workflow_dispatch:
 
@@ -33,17 +31,17 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Validate detector and compatibility JSON
         run: |
-          python -m json.tool references/detection-rules.json > /dev/null
-          python -m json.tool references/compatibility-matrix.json > /dev/null
+          python -m json.tool skills/spring-boot-migration/references/detection-rules.json > /dev/null
+          python -m json.tool skills/spring-boot-migration/references/compatibility-matrix.json > /dev/null
       - name: Compile analyzer and tests
         run: |
-          python -m py_compile tools/spring-boot-migration/analyze.py
-          python -m py_compile tools/spring-boot-migration/test_analyze.py
-          python -m py_compile tools/spring-boot-migration/resolve_dependencies.py
-          python -m py_compile tools/spring-boot-migration/test_resolve_dependencies.py
+          python -m py_compile skills/spring-boot-migration/tools/spring-boot-migration/analyze.py
+          python -m py_compile skills/spring-boot-migration/tools/spring-boot-migration/test_analyze.py
+          python -m py_compile skills/spring-boot-migration/tools/spring-boot-migration/resolve_dependencies.py
+          python -m py_compile skills/spring-boot-migration/tools/spring-boot-migration/test_resolve_dependencies.py
       - name: Run analyzer unit tests
-        run: python -m unittest discover -s tools/spring-boot-migration -p "test_*.py" -v
+        run: python -m unittest discover -s skills/spring-boot-migration/tools/spring-boot-migration -p "test_*.py" -v
       - name: Verify analyzer and resolver CLI help
         run: |
-          python tools/spring-boot-migration/analyze.py --help
-          python tools/spring-boot-migration/resolve_dependencies.py --help
+          python skills/spring-boot-migration/tools/spring-boot-migration/analyze.py --help
+          python skills/spring-boot-migration/tools/spring-boot-migration/resolve_dependencies.py --help
