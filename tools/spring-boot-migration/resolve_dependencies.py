@@ -65,7 +65,7 @@ def main():
         for p in (pom, tree):
             if p.is_file():
                 value = p.read_text(encoding="utf-8", errors="replace")
-                value = re.sub(r"(?is)(<(?:\\w+:)?(?:password|secret|token|apiKey)[^>]*>).*?(</(?:\\w+:)?(?:password|secret|token|apiKey)>)", r"\1[REDACTED]\2", value)
+                value = re.sub(r"(?is)(<(?:\w+:)?(?:password|secret|token|apiKey)[^>]*>).*?(</(?:\w+:)?(?:password|secret|token|apiKey)>)", r"\1[REDACTED]\2", value)
                 p.write_text(clean(value), encoding="utf-8")
                 artifacts.append({"file": p.name, "bytes": p.stat().st_size})
         scope = "Maven effective POM and verbose dependency tree"
@@ -75,7 +75,7 @@ def main():
         project_paths = [":"]
         if projects["exit_code"] == 0:
             for line in projects["output"].splitlines():
-                m = re.match(r"^\s*Project '(:[^']*)'\s*$", line)
+                m = re.match(r"^\s*(?:[+|\\-]+\s*)?Project '(:[^']*)'\s*$", line)
                 if m and m.group(1) != ":": project_paths.append(m.group(1))
         for path in project_paths:
             for config in ("runtimeClasspath", "compileClasspath", "testRuntimeClasspath"):
