@@ -17,6 +17,13 @@ This knowledge base indexes all **36 GA releases** found in the official Spring 
 
 Pre-releases (milestones, release candidates, snapshots) are intentionally excluded from the GA patch inventory. The official release links in each digest are the authoritative exact records, including issue IDs, CVEs, and complete upstream text.
 
+## Compatibility and execution layer
+
+- [Human-readable compatibility matrix](../compatibility-matrix.md)
+- [Machine-readable compatibility matrix](../compatibility-matrix.json)
+- [Compatibility-driven execution rules](../COMPATIBILITY-DRIVEN-EXECUTION.md)
+- [Repository detection rules](../detection-rules.json)
+
 ## Navigation
 
 - [Common migration playbook](../common-migration-playbook.md)
