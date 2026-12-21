@@ -43,3 +43,8 @@ For each service, record:
 - Changed classes, imports, properties and dependencies.
 - Build/test/package results and unresolved risks.
 - Deployment, monitoring and rollback plan.
+
+
+## Release history
+
+See [all GA patch releases from 3.5.0 to 4.2.1](releases/README.md) and the [AI migration execution protocol](releases/MIGRATION-EXECUTION-PROTOCOL.md).
