@@ -1,0 +1,45 @@
+name: Spring Boot migration analyzer checks
+
+on:
+  push:
+    paths:
+      - "tools/spring-boot-migration/**"
+      - "skills/spring-boot-migration/references/detection-rules.json"
+      - ".github/workflows/spring-boot-migration-checks.yml"
+  pull_request:
+    paths:
+      - "tools/spring-boot-migration/**"
+      - "skills/spring-boot-migration/references/detection-rules.json"
+      - ".github/workflows/spring-boot-migration-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyzer-tests:
+    name: Analyzer tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate detector and compatibility JSON
+        run: |
+          python -m json.tool skills/spring-boot-migration/references/detection-rules.json > /dev/null
+          python -m json.tool skills/spring-boot-migration/references/compatibility-matrix.json > /dev/null
+      - name: Compile analyzer and tests
+        run: |
+          python -m py_compile tools/spring-boot-migration/analyze.py
+          python -m py_compile tools/spring-boot-migration/test_analyze.py
+      - name: Run analyzer unit tests
+        run: python -m unittest discover -s tools/spring-boot-migration -p "test_*.py" -v
+      - name: Verify analyzer CLI help
+        run: python tools/spring-boot-migration/analyze.py --help
