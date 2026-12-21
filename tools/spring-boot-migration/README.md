@@ -4,7 +4,7 @@ A dependency-free, read-only Python scanner that applies the migration skill's
 references/detection-rules.json to a repository and emits candidate findings.
 
 ## Requirements
-- Python 3.9+
+- Python 3.10+
 - No third-party packages
 
 ## Run
