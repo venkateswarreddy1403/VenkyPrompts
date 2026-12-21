@@ -1,58 +1,46 @@
-# Claude Code integration
+# Claude Code global skill integration
 
-This repository is packaged as a Claude Code plugin. The plugin root is this repository:
+This repository is packaged as a **standalone Claude Code skill**, not as a Claude Code plugin.
 
-- Manifest: `.claude-plugin/plugin.json`
-- Skill: `skills/spring-boot-migration/SKILL.md`
-- References: `skills/spring-boot-migration/references/`
-- Supporting tools: `tools/spring-boot-migration/`
+## Install globally
 
-## Test locally
+Clone this repository so that the repository root is the skill folder itself.
 
-From the repository root:
+**Windows PowerShell:**
+```powershell
+git clone https://github.com/venkateswarreddy1403/VenkyPrompts.git "$HOME/.claude/skills/spring-boot-migration"
+```
 
+**macOS / Linux:**
 ```bash
-claude --plugin-dir .
+git clone https://github.com/venkateswarreddy1403/VenkyPrompts.git ~/.claude/skills/spring-boot-migration
 ```
 
-Then invoke:
+Do not put another `skills/spring-boot-migration/` directory inside this folder. Do not install it under a project repository. The required layout is:
 
 ```text
-/spring-boot-migration:spring-boot-migration
+~/.claude/
+└── skills/
+    └── spring-boot-migration/
+        ├── SKILL.md
+        ├── references/
+        └── tools/
+            └── spring-boot-migration/
 ```
 
-You can also describe the migration request naturally; Claude Code can select the skill from its description.
+The `SKILL.md` file must be directly inside the `spring-boot-migration` directory. Claude Code discovers it as a personal skill and can use it across projects for that local user account.
 
-For a project-local installation, place or clone this repository's plugin contents under:
+Start a new Claude Code session after installation. Ask Claude to use the Spring Boot migration skill, or use `/spring-boot-migration` where skill slash commands are supported.
 
-```text
-your-application/
-└── .claude/
-    └── skills/
-        └── spring-boot-migration/
-            ├── .claude-plugin/
-            │   └── plugin.json
-            ├── skills/
-            │   └── spring-boot-migration/
-            │       └── SKILL.md
-            ├── tools/
-            └── ...
+## Update
+
+From the skill directory:
+```bash
+git pull origin main
 ```
-
-Important: if using the project-local skills-directory plugin layout above, the plugin manifest belongs inside the plugin folder at `.claude/skills/spring-boot-migration/.claude-plugin/plugin.json`. The plugin's `skills/` and `tools/` directories must be siblings of `.claude-plugin/`, not nested inside it. Accept the Claude Code workspace trust prompt before enabling project-provided code.
-
-## Organization distribution
-
-Recommended long-term approach:
-
-1. Keep this repository as the canonical plugin source.
-2. Pin a reviewed tag or commit in the organization's internal Git hosting.
-3. Publish it through an internal Claude Code plugin marketplace.
-4. Have developers install the approved version through their organization's marketplace process.
-5. Upgrade centrally through reviewed releases; do not copy unpinned files into every application.
-
-The plugin currently contains one migration skill. Its scripts are invoked as supporting tools from this repository checkout; run them in the target application's trusted working directory and review the commands before allowing execution.
 
 ## Safety
 
-The dependency resolver requires explicit `--execute` because build scripts and plugins can execute arbitrary code. Run only in a trusted, isolated checkout. The skill must not deploy, mutate production data, disable tests/security controls, or claim success without actual validation evidence.
+The dependency resolver requires explicit `--execute` because Maven/Gradle build scripts and plugins can execute arbitrary code. Run only in a trusted, isolated application checkout. The skill must not deploy, mutate production data, disable tests/security controls, or claim success without actual validation evidence.
+
+This is global to the current user's Claude Code setup, not automatically deployed to every developer in an organization.

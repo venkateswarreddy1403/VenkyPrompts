@@ -1,28 +1,40 @@
-# VenkyPrompts
+# Spring Boot Migration Skill
 
-This repository is also packaged as a Claude Code plugin. See [Claude Code integration](CLAUDE-CODE-INTEGRATION.md) and the plugin manifest at `.claude-plugin/plugin.json`.
+This repository is structured as a **standalone Claude Code skill**. Clone it directly into your global skills directory.
 
-A collection of reusable prompts, engineering skills, and reference material.
+## Global installation
 
-## Spring Boot migration skill
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/venkateswarreddy1403/VenkyPrompts.git "$HOME/.claude/skills/spring-boot-migration"
+```
 
-The Spring Boot migration engineer skill is located at
-[`skills/spring-boot-migration/SKILL.md`](skills/spring-boot-migration/SKILL.md).
+**macOS / Linux:**
+```bash
+git clone https://github.com/venkateswarreddy1403/VenkyPrompts.git ~/.claude/skills/spring-boot-migration
+```
 
-Start here:
+The resulting structure is:
+```text
+~/.claude/skills/spring-boot-migration/
+├── SKILL.md
+├── references/
+└── tools/
+    └── spring-boot-migration/
+```
 
-1. Read the [migration skill](skills/spring-boot-migration/SKILL.md) for the end-to-end workflow and safety rules.
-2. Read the [reference index](skills/spring-boot-migration/references/README.md) for the migration playbook, version-hop guides, compatibility matrix, and patch-release history.
-3. Run the [static analyzer](tools/spring-boot-migration/README.md) to collect candidate evidence.\n4. In a trusted isolated checkout, run the [effective dependency resolver](tools/spring-boot-migration/RESOLVER.md) to collect Maven/Gradle dependency graphs.
-5. Follow the [release execution protocol](skills/spring-boot-migration/references/releases/MIGRATION-EXECUTION-PROTOCOL.md) and verify live official support and compatibility before selecting a target.
+Restart Claude Code or start a new session. The skill is available globally in projects on this machine. Invoke it by asking Claude to use the Spring Boot migration skill; if your Claude Code version supports slash commands for skills, use `/spring-boot-migration`.
 
-The analyzer is a triage aid. The resolver collects effective dependency evidence but does not edit code, run tests, prove runtime compatibility, or establish migration readiness. The AI skill coordinates code changes and iterative validation; completion must be backed by actual command results.
+## Contents
 
-## Other prompts
+- [SKILL.md](SKILL.md) — migration workflow and safety rules.
+- [references/README.md](references/README.md) — reference index and migration handbook.
+- [tools/spring-boot-migration/README.md](tools/spring-boot-migration/README.md) — static analyzer usage.
+- [tools/spring-boot-migration/RESOLVER.md](tools/spring-boot-migration/RESOLVER.md) — effective dependency resolver usage.
+
+The analyzer is a triage aid. The resolver gathers effective dependency evidence but does not edit code, run tests, prove runtime compatibility, or establish migration readiness. Build scripts are executable code; only run the resolver with explicit approval in a trusted checkout.
+
+## Other repository material
 
 - [Playwright prompt](PlaywrightPrompt.md)
-
-## Repository layout
-
-- `skills/` — reusable task-specific skills and their reference documents.
-- `tools/` — supporting scripts and automated checks.
+- `.github/workflows/` — automated Python checks.

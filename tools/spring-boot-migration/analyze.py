@@ -106,7 +106,7 @@ def main() -> int:
     parser.add_argument("--ignore", action="append", default=[])
     args = parser.parse_args()
     here = Path(__file__).resolve()
-    candidates = [here.parents[2] / "skills/spring-boot-migration/references/detection-rules.json", here.parents[1] / "references/detection-rules.json"]
+    candidates = [here.parents[2] / "references/detection-rules.json"]
     rules_path = args.rules or next((p for p in candidates if p.is_file()), candidates[0])
     try:
         report = analyze(args.repo, load_rules(rules_path), set(args.ignore))

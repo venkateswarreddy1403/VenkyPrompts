@@ -6,16 +6,15 @@ description: Safely assess, plan, execute, and validate Spring Boot upgrades fro
 # Spring Boot Migration Engineer
 
 
-## Claude Code plugin operation
+## Claude Code personal-skill operation
 
-This skill is distributed as the `spring-boot-migration` Claude Code plugin. When loaded as a plugin, the supporting scripts are stored in the plugin repository under `tools/spring-boot-migration/`; the technical references remain beside this skill under `references/`.
+Install this repository by placing its root directly at `~/.claude/skills/spring-boot-migration/`. The `SKILL.md` file is at the skill root, with `references/` and `tools/` as sibling directories.
 
-- Invoke the skill as `/spring-boot-migration:spring-boot-migration` when using the plugin name `spring-boot-migration`.
-- Resolve plugin-owned script paths from the plugin root, not from the target application's current working directory. In Claude Code, use `${CLAUDE_PLUGIN_ROOT}/tools/spring-boot-migration/analyze.py` and `${CLAUDE_PLUGIN_ROOT}/tools/spring-boot-migration/resolve_dependencies.py`.
-- Pass the target application repository explicitly with `--repo <application-path>`; write reports outside the application repository unless the user requests otherwise.
-- Do not assume that a plugin installation grants filesystem or shell permissions. If a required tool is unavailable or permission is denied, explain the limitation and provide the exact command for an authorized developer to run.
-- Before invoking the dependency resolver, inspect the target repository's build scripts and obtain user authorization to execute them in the current environment. The resolver's `--execute` flag is an additional explicit opt-in, not a sandbox.
-- Keep organization-wide plugin distribution version-pinned and reviewed. Do not silently fetch or execute a newer plugin revision during a migration.
+- Use paths relative to this skill root: `references/` and `tools/spring-boot-migration/`.
+- Treat the current working repository as the target application. Pass its path explicitly to scripts with `--repo <application-path>`; write reports outside the application repository unless requested otherwise.
+- Do not assume installation grants filesystem or shell permissions. If a tool is unavailable or permission is denied, explain the limitation and provide the exact command for an authorized developer.
+- Before invoking the dependency resolver, inspect the target repository's build scripts and obtain user authorization to execute them. The resolver's `--execute` flag is an additional opt-in, not a sandbox.
+- Keep updates reviewed and version-pinned for organizational use. Do not silently fetch or execute a newer skill revision during a migration.
 
 ## Mission
 
@@ -414,7 +413,7 @@ python tools/spring-boot-migration/analyze.py --repo . --output-dir /tmp/boot-mi
 python -m unittest discover -s tools/spring-boot-migration -p "test_*.py" -v
 ```
 
-Read the [analyzer usage and limitations](../../tools/spring-boot-migration/README.md). Treat every match as a candidate, not a confirmed defect. The scanner does not resolve effective Maven/Gradle dependencies, run builds, prove runtime usage, or establish migration readiness. Continue with full repository reconnaissance, effective dependency analysis, official compatibility checks, and the validation gates in this skill. Do not share generated reports without reviewing them for secrets or sensitive project details.
+Read the [analyzer usage and limitations](tools/spring-boot-migration/README.md). Treat every match as a candidate, not a confirmed defect. The scanner does not resolve effective Maven/Gradle dependencies, run builds, prove runtime usage, or establish migration readiness. Continue with full repository reconnaissance, effective dependency analysis, official compatibility checks, and the validation gates in this skill. Do not share generated reports without reviewing them for secrets or sensitive project details.
 
 
 ## Autonomous execution loop — act as the migration developer
