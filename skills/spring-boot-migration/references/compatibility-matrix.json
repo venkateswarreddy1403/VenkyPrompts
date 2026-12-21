@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "knowledgeBase": {
+    "name": "Spring Boot migration compatibility matrix",
+    "snapshotDate": "2026-12-21",
+    "coverage": {
+      "from": "3.5.0",
+      "to": "4.2.1",
+      "gaReleaseCount": 36,
+      "releaseLines": {
+        "3.5": {"first": "3.5.0", "last": "3.5.16", "count": 17},
+        "4.0": {"first": "4.0.0", "last": "4.0.11", "count": 12},
+        "4.1": {"first": "4.1.0", "last": "4.1.4", "count": 5},
+        "4.2": {"first": "4.2.0", "last": "4.2.1", "count": 2}
+      }
+    }
+  },
+  "latestStableAtSnapshot": {
+    "version": "4.2.1",
+    "released": "2026-12-18",
+    "verification": "Spring project page and release announcement",
+    "isLts": false,
+    "note": "Spring Boot does not designate OSS releases as LTS. Re-check live support and release pages."
+  },
+  "targetCompatibility": {
+    "4.2": {
+      "java": {"minimum": 17, "maximum": 27, "verifiedAgainst": "4.2.0 system requirements"},
+      "springFramework": "7.1.x",
+      "maven": {"minimum": "3.6.3"},
+      "gradle": {"supported": ["8.14+", "9.x"]},
+      "servletContainers": ["Tomcat 11.0.x", "Jetty 12.1.x", "Servlet 6.1+"],
+      "nativeImage": {"graalVm": "25+", "nativeBuildTools": "1.1.x"},
+      "springCloudTrain": "2026.0.x",
+      "springSecurity": "7.2.x",
+      "springData": "2026.1.x",
+      "springKafka": "4.2.x",
+      "springAmqp": "4.2.x",
+      "sourceUrls": [
+        "https://docs.spring.io/spring-boot/system-requirements.html",
+        "https://spring.io/projects/generations/"
+      ]
+    }
+  },
+  "releaseLineGuidance": {
+    "3.5": {"role": "stabilization bridge before Boot 4", "recommendedAction": "Move to the latest compatible 3.5.x patch before crossing the major boundary."},
+    "4.0": {"role": "major-version bridge", "ossSupportStatusAtSnapshot": "ended", "lastKnownPatch": "4.0.11", "ossSupportEndDate": "2026-12-17", "recommendedAction": "Do not choose for a new target without a specific compatibility or commercial-support reason."},
+    "4.1": {"role": "supported newer minor line", "recommendedAction": "Check current patch and live support policy before choosing."},
+    "4.2": {"role": "latest stable line at snapshot", "latestPatchAtSnapshot": "4.2.1", "recommendedAction": "Select only after validating all project and ecosystem compatibility."}
+  },
+  "selectionRules": [
+    "Resolve effective Spring Boot version from build files and dependency management, not a single string match.",
+    "Check official support policy and release feed at execution time.",
+    "Prefer the latest patch of a supported minor line.",
+    "For Boot 3.x to 4.x, stabilize on 3.5.x, then follow documented migration bridges.",
+    "Never infer compatibility for Spring Cloud or third-party integrations; verify official compatibility mapping.",
+    "If Java, build tool, framework integration, or platform requirements are unknown, mark target readiness blocked or unverified rather than guessing."
+  ]
+}
