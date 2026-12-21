@@ -39,7 +39,11 @@ jobs:
         run: |
           python -m py_compile tools/spring-boot-migration/analyze.py
           python -m py_compile tools/spring-boot-migration/test_analyze.py
+          python -m py_compile tools/spring-boot-migration/resolve_dependencies.py
+          python -m py_compile tools/spring-boot-migration/test_resolve_dependencies.py
       - name: Run analyzer unit tests
         run: python -m unittest discover -s tools/spring-boot-migration -p "test_*.py" -v
-      - name: Verify analyzer CLI help
-        run: python tools/spring-boot-migration/analyze.py --help
+      - name: Verify analyzer and resolver CLI help
+        run: |
+          python tools/spring-boot-migration/analyze.py --help
+          python tools/spring-boot-migration/resolve_dependencies.py --help
