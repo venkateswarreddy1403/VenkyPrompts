@@ -24,7 +24,7 @@ The output directory contains spring-boot-migration-report.md and
 spring-boot-migration-report.json.
 
 ## What it detects
-It consumes skills/spring-boot-migration/references/detection-rules.json.
+It consumes references/detection-rules.json from the skill root.
 Findings include rule ID, severity, file, line, matched pattern, shortened
 evidence snippet, and recommended review action. It skips common generated
 directories and files over 1 MB. It reads text files only and makes no network calls.
