@@ -11,7 +11,7 @@ class AnalyzerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "src").mkdir()
-            (root / "src" / "Client.java").write_text("RestTemplate client;\\n", encoding="utf-8")
+            (root / "src" / "Client.java").write_text("RestTemplate client;\n", encoding="utf-8")
             report = analyze(root, RULES)
             self.assertEqual(report["summary"]["total_findings"], 1)
             self.assertEqual(report["findings"][0]["file"], "src/Client.java")
