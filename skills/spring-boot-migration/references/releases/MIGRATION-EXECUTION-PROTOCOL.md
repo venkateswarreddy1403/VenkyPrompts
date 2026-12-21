@@ -13,9 +13,11 @@ Before editing:
 ## 2. Read references in this order
 
 1. [Release index](README.md) and the patch-history page(s) for the source and target lines.
-2. [Common migration playbook](../common-migration-playbook.md).
-3. The relevant version bridge(s): 3.5→4.0, 4.0→4.1, and/or 4.1→4.2.
-4. Official release pages linked from patch histories for any relevant security, behavior, API, property, or dependency change.
+2. [Compatibility matrix](../compatibility-matrix.md) and machine-readable [compatibility data](../compatibility-matrix.json).
+3. [Compatibility-driven execution rules](../COMPATIBILITY-DRIVEN-EXECUTION.md) and [repository detection rules](../detection-rules.json).
+4. [Common migration playbook](../common-migration-playbook.md).
+5. The relevant version bridge(s): 3.5→4.0, 4.0→4.1, and/or 4.1→4.2.
+6. Official release pages linked from patch histories for any relevant security, behavior, API, property, or dependency change.
 
 Do not read only the latest patch entry. The migration window includes all intervening GA releases. Conversely, do not apply every historical bug fix mechanically; first establish whether the application uses the affected feature.
 
