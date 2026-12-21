@@ -35,12 +35,13 @@ Use sources in this order. Prefer exact version-specific documentation over gene
    - Spring Boot 4.0 release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes
    - Spring Boot 4.1 release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes
    - Spring Boot 4.2 release notes: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes
-5. Spring Boot system requirements: https://docs.spring.io/spring-boot/system-requirements.html
+5. Spring Boot security advisories: https://spring.io/security
+6. Spring Boot system requirements: https://docs.spring.io/spring-boot/system-requirements.html
 6. Spring Framework reference documentation and migration notes: https://docs.spring.io/spring-framework/reference/
 7. Spring Security reference and migration notes: https://docs.spring.io/spring-security/reference/
 8. Spring Data release train and compatibility information: https://spring.io/projects/spring-data
 9. Spring Cloud release train compatibility: https://spring.io/projects/spring-cloud
-10. Spring Initializr for a compatible dependency baseline: https://start.spring.io/
+11. Spring Initializr for a compatible dependency baseline: https://start.spring.io/
 11. Spring Boot source code and issue history, when implementation details are needed: https://github.com/spring-projects/spring-boot
 
 Use official project documentation for third-party integrations too (Hibernate, Jackson, Flyway, Liquibase, Kafka, RabbitMQ, Redis, database drivers, observability agents, etc.). Use GitHub issues or pull requests as supporting evidence, not as a substitute for released documentation. A merged PR does not prove that a change exists in the application's target release.
@@ -112,7 +113,7 @@ Do not infer dependencies or technologies that are not evidenced by the reposito
 
 ## Phase 2 — Select a supported target and migration route
 
-1. Check the official Spring Boot releases page and supported-versions wiki on the day of the migration.
+1. Check the official Spring Boot releases page, supported-versions wiki, and Spring security advisories on the day of the migration. Check whether the selected patch contains fixes for published CVEs affecting the application's actual features and deployment model.
 2. Determine the latest stable patch in each candidate line. Exclude snapshots, milestones, and release candidates unless the user explicitly requests pre-release testing.
 3. Read the target release's system requirements. Verify Java, Maven/Gradle, servlet container, Kotlin (if applicable), and native-image requirements.
 4. Check Spring Cloud's official Boot-to-Cloud compatibility table. Select a compatible supported release train. Do not independently upgrade Spring Cloud modules outside their curated BOM unless there is a documented reason.
