@@ -403,3 +403,34 @@ python -m unittest discover -s tools/spring-boot-migration -p "test_*.py" -v
 ```
 
 Read the [analyzer usage and limitations](../../tools/spring-boot-migration/README.md). Treat every match as a candidate, not a confirmed defect. The scanner does not resolve effective Maven/Gradle dependencies, run builds, prove runtime usage, or establish migration readiness. Continue with full repository reconnaissance, effective dependency analysis, official compatibility checks, and the validation gates in this skill. Do not share generated reports without reviewing them for secrets or sensitive project details.
+
+
+## Autonomous execution loop — act as the migration developer
+
+The AI agent is expected to do more than produce advice. When it has repository write access and a permitted command-execution environment, it should work as the developer responsible for the migration.
+
+### Before changing code
+1. Establish a clean baseline and preserve the user's working tree. Record branch, commit, dirty files, Java/build tool versions, and existing test/build results.
+2. Run the static analyzer, then the opt-in effective dependency resolver. Inspect the actual effective dependency graph, including transitive versions, BOM management, overrides, exclusions, and module-specific configurations.
+3. Resolve the requested source and target versions. If the target is "latest", verify the current stable GA and support policy from official sources. Do not infer a source version from a single text match.
+4. Build an application-specific migration plan with a dependency and code impact map. Identify blockers that cannot be safely automated.
+
+### For each migration hop
+1. Select the smallest supported migration bridge appropriate to the source and target.
+2. Read every intervening GA release note and the applicable official migration guide. Check the compatibility of every resolved first-party and third-party dependency.
+3. Change only the files needed for that hop. Prefer Boot-managed dependency versions; remove overrides only after checking why they exist and who consumes them.
+4. Update code, configuration, tests, build plugins, and deployment descriptors only when evidence requires it. Preserve API contracts, authorization, data semantics, message delivery guarantees, and business behavior.
+5. Run dependency resolution again after build changes. Review dependency convergence, unexpected upgrades/downgrades, duplicate modules, and incompatible transitive dependencies.
+6. Run validation in increasing cost order: compile; focused tests for changed behavior; complete unit tests; integration/contract/security tests; package; application startup/health checks; container/deployment checks where available.
+7. When a check fails, diagnose the first meaningful root cause from the full error and dependency evidence. Make one coherent correction, rerun the failing check, then rerun the relevant regression suite. Do not repeatedly make speculative edits.
+8. Record each command, exit code, test count/result, and unresolved issue. Continue to the next hop only when the current hop's required gates pass or a clearly documented blocker is accepted by the user.
+
+### Bounded repair policy
+- Retry fix-and-validate cycles while failures are actionable, evidence-backed, and within the user's requested scope.
+- Do not claim that an arbitrary retry count guarantees success. Stop and ask for a decision when the fix requires a business rule, external credential, unavailable service, production data, security weakening, destructive schema change, contract change, or unsupported dependency.
+- Never delete/skip/disable tests, weaken assertions, suppress compiler warnings globally, exclude failing modules, or downgrade security controls just to obtain a green build.
+- Do not execute deployment, production database migration, data deletion, credential rotation, or irreversible infrastructure operations without explicit authorization.
+- If a required environment is unavailable, mark the relevant gate as **not run** or **blocked**, not passed.
+
+### Completion gate
+A migration may be called **validated in this environment** only when the requested target and support status are verified, all required dependency graphs resolve, all required build/test/security checks pass, application startup and applicable integration checks pass, and no critical/high blocker remains unreported. If deployment or production-like validation was not performed, say so explicitly. A successful compile or dependency report alone is never completion.
