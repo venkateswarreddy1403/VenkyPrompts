@@ -1,0 +1,18 @@
+{
+  "name": "spring-boot-migration",
+  "version": "1.0.0",
+  "description": "Evidence-driven Spring Boot migration engineering: dependency analysis, version-hop planning, code changes, iterative validation, and migration reporting.",
+  "author": {
+    "name": "VenkyPrompts"
+  },
+  "repository": "https://github.com/venkateswarreddy1403/VenkyPrompts",
+  "license": "MIT",
+  "keywords": [
+    "spring-boot",
+    "migration",
+    "java",
+    "maven",
+    "gradle",
+    "dependency-management"
+  ]
+}
