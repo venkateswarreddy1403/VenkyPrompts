@@ -24,7 +24,7 @@ The notes are original technical explanations and checklists, not a reproduction
 
 ## Release snapshot recorded by the author
 
-A documentation snapshot checked on **2026-12-21** listed Spring Boot 4.2.0 as stable and 4.2.1 as a snapshot. This is historical context only. It is not a permanent target recommendation and must not be used as a substitute for checking the version required by a real project.
+A documentation snapshot checked on **2026-12-21** identified Spring Boot 4.2.1 as the latest stable GA release (released 2026-12-18). This is historical context only. It is not a permanent target recommendation and must not be used as a substitute for checking the version required by a real project.
 
 Spring Boot does not formally label a release "LTS" in the conventional product sense. When someone asks for the latest LTS, clarify that you are selecting the latest supported stable release and explain the applicable support policy.
 
