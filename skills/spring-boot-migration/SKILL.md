@@ -391,3 +391,15 @@ Before migrating, read `references/releases/README.md`, the patch-history digest
 ## Compatibility-driven execution
 
 Before proposing or applying changes, consult `references/compatibility-matrix.md`, `references/compatibility-matrix.json`, `references/COMPATIBILITY-DRIVEN-EXECUTION.md`, and `references/detection-rules.json`. Use the detectors to find candidate integration points, then verify findings against effective Maven/Gradle models and runtime/deployment configuration. Record evidence and classify each finding as confirmed, probable, not found, or unknown. Do not declare a target ready until all mandatory compatibility gates pass.
+
+
+## Optional static repository analyzer
+
+When the repository contains `tools/spring-boot-migration/analyze.py`, use it as an initial read-only evidence scan before manual reconnaissance:
+
+```bash
+python tools/spring-boot-migration/analyze.py --repo . --output-dir /tmp/boot-migration-report
+python -m unittest discover -s tools/spring-boot-migration -p "test_*.py" -v
+```
+
+Read `tools/spring-boot-migration/README.md` for usage and limitations. Treat every match as a candidate, not a confirmed defect. The scanner does not resolve effective Maven/Gradle dependencies, run builds, prove runtime usage, or establish migration readiness. Continue with full repository reconnaissance, effective dependency analysis, official compatibility checks, and the validation gates in this skill. Do not share generated reports without reviewing them for secrets or sensitive project details.
